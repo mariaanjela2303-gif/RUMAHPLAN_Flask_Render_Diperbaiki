@@ -1,0 +1,24 @@
+DEPLOY KE RENDER
+
+1. Upload seluruh ISI folder proyek_rumah_flask ke root repository GitHub,
+   atau upload folder proyek_rumah_flask dan isi Root Directory di Render
+   dengan: proyek_rumah_flask
+2. Render > New + > Web Service > hubungkan repository.
+3. Runtime: Python 3
+4. Build Command: pip install -r requirements.txt
+5. Start Command: gunicorn app:app
+6. Deploy.
+
+Environment variables yang disarankan:
+- SECRET_KEY: isi dengan string acak yang panjang.
+- DATABASE_PATH: /var/data/proyek_rumah.db (jika memakai Persistent Disk).
+
+PENTING DATABASE:
+Tanpa Persistent Disk, file SQLite pada filesystem Render dapat hilang
+saat instance diganti/redeploy. Untuk menyimpan perubahan secara permanen:
+buat Persistent Disk di Render dengan Mount Path /var/data, lalu set
+DATABASE_PATH=/var/data/proyek_rumah.db. Persistent Disk mungkin memerlukan
+paket/layanan berbayar sesuai ketentuan Render saat ini.
+
+Aplikasi menginisialisasi tabel dan 15 data contoh saat modul app diimpor
+oleh Gunicorn. app.run lokal memakai debug=False dan use_reloader=False.
